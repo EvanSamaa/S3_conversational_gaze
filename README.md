@@ -7,7 +7,7 @@ Given the speech of two people in conversation, a description of the scene aroun
 In this repository:
 
 * [Preprocessing](#preprocessing-from-video-estimates-to-aversion-labels): turning gaze estimates from ordinary video into gaze-aversion labels and training features
-* [Training code](#training-the-classifier) for the gaze-aversion classifier and its settings (`checkpoints/aversion/config.json`). The trained weights are not included in this release for now.
+* [Training code](#training-the-classifier) for the gaze-aversion classifier and its settings (`checkpoints/aversion/config.json`). 
 * [Inference](#running-the-pipeline): speech + scene + script → gaze points and head angles, for a two-party conversation
 
 Not part of this release: the character rig used in the supplementary videos and lip-sync, which came from [JALI Research](https://jaliresearch.com/)'s tools, and the speech-driven head (neck) motion, which came from a [Rhythmic Gesticulator](https://github.com/Aubrey-ao/HumanBehaviorAnimation) model trained on rhythmic head rotation extracted from the dataset (preprocessing stage 6). See [Neck motion is an optional input](#neck-motion-is-an-optional-input).
