@@ -94,8 +94,8 @@ def run(work_folder, name, model_location=None, whisper_root=None, seed=0, fps=2
     activity = np.where(intensity_0 > intensity_1, -1, 1)
 
     # ---------------------------------------------------------------- neck (optional input)
-    # JALI: the research notebook computed a speech-driven neck curve here with
-    # `NeckCurve(audio_path)`, which needs a JALI phoneme alignment. Removed; see s3gaze/neck.py.
+    # The paper's results added speech-driven head motion from Rhythmic Gesticulator here.
+    # That model is not included; see s3gaze/neck.py.
     neck = [load_neck_csv(os.path.join(work_folder, name + "_{}_neck.csv".format(i)), neck_factor[i], neck_fps)
             for i in range(2)]
 

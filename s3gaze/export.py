@@ -16,8 +16,7 @@ def write_pickle(path, eye_frames, head_frames, micro_saccade, neck):
     out = {"eye_frames": eye_frames,
            "head_frames": head_frames,
            "micro_saccade": micro_saccade,
-           # JALI: this slot held the speech-driven neck curve from JALI's neck model.
-           # It is kept (empty) so the file layout does not change.
+           # Unused in this release. Kept (empty) so the file layout does not change.
            "other_neck": [[], [], [], [], [], []],
            "envelope": [],
            "ambient_neck": neck}
