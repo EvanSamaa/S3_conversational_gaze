@@ -10,7 +10,7 @@ In this repository:
 * [Training code](#training-the-classifier) for the gaze-aversion classifier, and the trained model (`checkpoints/aversion`)
 * [Inference](#running-the-pipeline): speech + scene + script → gaze points and head angles, for a two-party conversation
 
-Not part of this release: the character rig used in the supplementary videos, lip-sync, and any speech-driven head or neck motion. Those came from [JALI Research](https://jaliresearch.com/)'s tools. See [Neck motion is an optional input](#neck-motion-is-an-optional-input).
+Not part of this release: the character rig used in the supplementary videos and lip-sync, which came from [JALI Research](https://jaliresearch.com/)'s tools, and the speech-driven head (neck) motion, which came from a [Rhythmic Gesticulator](https://github.com/Aubrey-ao/HumanBehaviorAnimation) model trained on gaze-free head rotation. See [Neck motion is an optional input](#neck-motion-is-an-optional-input).
 
 ## Preprocessing: from video estimates to aversion labels
 
@@ -61,6 +61,12 @@ Stages can be re-run individually with `--stages`, for example `--stages 4 5` af
 
 This code is a direct port of the notebook used for the paper. It has been run here on a small synthetic shot to check that it executes and produces the shapes above; it has not been re-run on the original dataset.
 
+### Source videos and other data
+
+The original dataset was built from self-tape audition videos on YouTube. The videos themselves cannot be redistributed, but their URLs are listed in `features/video_urls.csv` of the [Hugging Face dataset](https://huggingface.co/datasets/Evansamaa/S3-gaze-aversion); some have since been taken down.
+
+To build a larger or more current dataset, we recommend running this pipeline on Meta's [Seamless Interaction](https://ai.meta.com/research/seamless-interaction/) dataset, a large collection of recorded two-person, face-to-face conversations. You will need to produce the per-video estimates listed under [Input](#input) for it first. We have not run the pipeline on it ourselves.
+
 ## Training the classifier
 
 ```
@@ -97,13 +103,15 @@ The result is written to `outputs/`:
 
 ### Neck motion is an optional input
 
-**This release does not include a neck model.** The pipeline computes the head rotation needed to bring the gaze to each target, which is yaw and pitch. Everything else a head does while talking, such as nodding on emphasis or drifting while idle, is not generated here.
+**This release does not include a neck model.** In the paper's videos, this layer came from [Rhythmic Gesticulator](https://doi.org/10.1145/3550454.3555435) ([code](https://github.com/Aubrey-ao/HumanBehaviorAnimation)), a speech-driven gesture model, trained to produce head rotation from speech. It was trained on *gaze-free* head rotation: the head motion in the training videos with the slow head turns that follow the eyes removed, leaving nods and other gesture-like movement. For each shot, the yaw and pitch curves `x` were reduced to `x - gaussian_filter1d(x, sigma=10)` and then smoothed with `gaussian_filter1d(sigma=3)` (sigmas in frames at the video's frame rate). Neither the trained model nor this extraction step is part of this release.
+
+The pipeline computes the head rotation needed to bring the gaze to each target, which is yaw and pitch. Everything else a head does while talking, such as nodding on emphasis or drifting while idle, is not generated here.
 
 If you have such a curve from another source, save it as `<name>_<speaker>_neck.csv`: one row per frame at 20 fps, three comma-separated columns for rotation about x (pitch), y (yaw) and z (roll) in degrees. It is scaled (`--neck-factor`, 0.4 by default), lightly smoothed and added to the gaze-driven head rotation. Use `--neck-fps` for a different sampling rate.
 
 If you do not, nothing else is needed. The pipeline runs the same way and head roll is zero.
 
-In the paper's videos this layer came from JALI's speech-driven neck animation. The places in the code where JALI's tools used to be called are marked with comments starting `JALI:`.
+The places in the code where the research setup called out to JALI's tools are marked with comments starting `JALI:`.
 
 ### The scene file
 
