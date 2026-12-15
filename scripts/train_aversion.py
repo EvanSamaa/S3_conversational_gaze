@@ -34,7 +34,7 @@ def main():
     p.add_argument("--resume", default=None, help="checkpoint to continue from")
     p.add_argument("--start-epoch", type=int, default=1, help="epoch number to start counting at")
     p.add_argument("--index-by-position", action="store_true",
-                   help="load clips by position, as an earlier version of the dataset class did (see Design.md)")
+                   help="load clips by position, as an earlier version of the dataset class did (see the README, 'Training the classifier')")
     p.add_argument("--wandb", action="store_true", help="log to Weights & Biases (project gaze_prediction)")
     a = p.parse_args()
 
